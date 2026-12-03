@@ -1,45 +1,133 @@
 package com.example.chapter3.service;
 
+
+import com.example.chapter3.dto.*;
+import com.example.chapter3.entitiy.Schedule;
+import com.example.chapter3.repository.ScheduleRepository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.ObjectUtils;
+import org.springframework.web.bind.annotation.RequestBody;
+
+import java.util.ArrayList;
+import java.util.List;
+
 @Service
 @RequiredArgsConstructor
-@Transactional
 public class ScheduleService {
 
     private final ScheduleRepository scheduleRepository;
 
-    public ScheduleResponse create(
-            ScheduleCreateRequest request) {
-        // TODO: 요청 데이터 검증
-        // TODO: 일정 객체 생성
-        // TODO: 저장 후 응답 DTO 반환
-        return null;
+    // 저장
+    @Transactional
+    public ScheduleCreateResponse save(@RequestBody ScheduleCreateRequest request) {
+        Schedule schedule = new Schedule(
+                request.getTitle(),
+                request.getContent(),
+                request.getAuthor(),
+                request.getPassword()
+        );
+        Schedule savedSchedule = scheduleRepository.save(schedule);
+        return new ScheduleCreateResponse(
+                savedSchedule.getId(),
+                savedSchedule.getTitle(),
+                savedSchedule.getContent(),
+                savedSchedule.getAuthor(),
+                savedSchedule.getPassword(),
+                savedSchedule.getCreatedAt(),
+                savedSchedule.getModifiedAt()
+        );
     }
 
+    // 다 건 조회
     @Transactional(readOnly = true)
-    public List<ScheduleResponse> findAll(String author) {
-        // TODO: 작성자 조건 포함 여부에 따른 조회
-        // TODO: 수정일 기준 내림차순 정렬
-        return null;
+    public List<ScheduleGetOneResponse> getAll(String author) {
+        // 작성자가 없는 경우
+        if (author == null) {
+            List<Schedule> schedules = scheduleRepository.findAll();
+            List<ScheduleGetOneResponse> dtos = new ArrayList<>();
+            for (Schedule schedule : schedules) {
+                ScheduleGetOneResponse dto = new ScheduleGetOneResponse(
+                        schedule.getId(),
+                        schedule.getTitle(),
+                        schedule.getContent(),
+                        schedule.getAuthor(),
+                        schedule.getCreatedAt(),
+                        schedule.getModifiedAt()
+                );
+                dtos.add(dto);
+            }
+            ;
+            return dtos;
+        }
+        //작성자가 있는 경우
+        List<Schedule> schedulesByAuthor = scheduleRepository.findAllByAuthor(author);
+        List<ScheduleGetOneResponse> dtos = new ArrayList<>();
+        for (Schedule schedule : schedulesByAuthor) {
+            ScheduleGetOneResponse dto = new ScheduleGetOneResponse(
+                    schedule.getId(),
+                    schedule.getTitle(),
+                    schedule.getContent(),
+                    schedule.getAuthor(),
+                    schedule.getCreatedAt(),
+                    schedule.getModifiedAt()
+            );
+            dtos.add(dto);
+        }
+        return dtos;
     }
 
+    // 단 건 조회
     @Transactional(readOnly = true)
-    public ScheduleResponse findOne(Long id) {
-        // TODO: 고유 식별자로 일정 조회
-        return null;
+    public ScheduleGetOneResponse getOne(Long userId) {
+        Schedule schedule = scheduleRepository.findById(userId).orElseThrow(
+                () -> new IllegalStateException("없는 유저 입니다.")
+        );
+        return new ScheduleGetOneResponse(
+                schedule.getId(),
+                schedule.getTitle(),
+                schedule.getAuthor(),
+                schedule.getContent(),
+                schedule.getCreatedAt(),
+                schedule.getModifiedAt()
+        );
+    }
+ //.업데이트
+    @Transactional
+    public ScheduleUpdateResponse update(Long userId, ScheduleUpdateRequest request) {
+        Schedule schedule = scheduleRepository.findById(userId).orElseThrow(
+                () -> new IllegalStateException("없는 유저 입니다.")
+        );
+        if(!ObjectUtils.nullSafeEquals(schedule.getPassword(),request.getPassword())){
+            throw new IllegalStateException("비밀번호가 일치하지 않습니다");
+        }
+        schedule.update(
+                request.getTitle(),
+                request.getAuthor()
+        );
+        return new ScheduleUpdateResponse(
+                schedule.getId(),
+                schedule.getTitle(),
+                schedule.getAuthor(),
+                schedule.getContent(),
+                schedule.getCreatedAt(),
+                schedule.getModifiedAt()
+        );
     }
 
-    public void update(
-            Long id,
-            ScheduleUpdateRequest request) {
-        // TODO: 일정 조회
-        // TODO: 비밀번호 검증
-        // TODO: 제목과 내용 수정
-        // TODO: 수정 시간 갱신
-    }
+    //삭제
+    @Transactional
+    public void delete(Long userId,Long password) {
 
-    public void delete(Long id, String password) {
-        // TODO: 일정 조회
-        // TODO: 비밀번호 검증
-        // TODO: 일정 삭제
+        Schedule schedule = scheduleRepository.findById(userId).orElseThrow(
+                () -> new IllegalStateException("존재 하지 않는 일정 입니다.")
+        );
+
+        if(!ObjectUtils.nullSafeEquals(schedule.getPassword(),password))
+            throw new IllegalStateException("비밀번호가 일치하지 않습니다");
+
+
+        scheduleRepository.deleteById(userId);
     }
 }

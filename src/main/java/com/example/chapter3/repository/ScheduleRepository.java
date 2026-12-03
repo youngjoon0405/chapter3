@@ -1,7 +1,13 @@
 package com.example.chapter3.repository;
 
-public interface ScheduleRepository
-        extends JpaRepository<Schedule, Long> {
 
-    // TODO: 작성자 기준 일정 목록 조회 메서드 정의
+import com.example.chapter3.entitiy.Schedule;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.List;
+
+public interface ScheduleRepository extends JpaRepository<Schedule, Long> {
+
+    List<Schedule> findAllByAuthor(String author);
+
 }
