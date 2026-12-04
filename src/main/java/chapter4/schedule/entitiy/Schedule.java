@@ -1,4 +1,4 @@
-package com.example.chapter3.entitiy;
+package chapter4.schedule.entitiy;
 
 import jakarta.persistence.*;
 import lombok.AccessLevel;

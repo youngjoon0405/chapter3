@@ -1,4 +1,4 @@
-package com.example.chapter3.dto;
+package chapter4.schedule.dto;
 
 import lombok.Getter;
 

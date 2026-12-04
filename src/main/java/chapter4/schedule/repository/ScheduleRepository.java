@@ -1,7 +1,7 @@
-package com.example.chapter3.repository;
+package chapter4.schedule.repository;
 
 
-import com.example.chapter3.entitiy.Schedule;
+import chapter4.schedule.entitiy.Schedule;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;

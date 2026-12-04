@@ -1,9 +1,10 @@
-package com.example.chapter3.service;
+package chapter4.schedule.service;
 
 
-import com.example.chapter3.dto.*;
-import com.example.chapter3.entitiy.Schedule;
-import com.example.chapter3.repository.ScheduleRepository;
+import chapter4.schedule.dto.*;
+import chapter4.schedule.dto.*;
+import chapter4.schedule.entitiy.Schedule;
+import chapter4.schedule.repository.ScheduleRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

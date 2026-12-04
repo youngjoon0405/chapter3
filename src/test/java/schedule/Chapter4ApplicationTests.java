@@ -1,10 +1,10 @@
-package com.example.chapter3;
+package schedule;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class Chapter3ApplicationTests {
+class Chapter4ApplicationTests {
 
     @Test
     void contextLoads() {

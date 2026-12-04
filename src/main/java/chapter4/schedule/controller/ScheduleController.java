@@ -1,8 +1,9 @@
-package com.example.chapter3.controller;
+package chapter4.schedule.controller;
 
 
-import com.example.chapter3.dto.*;
-import com.example.chapter3.service.ScheduleService;
+import chapter4.schedule.dto.*;
+import chapter4.schedule.dto.*;
+import chapter4.schedule.service.ScheduleService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -41,7 +42,7 @@ public class ScheduleController {
         return ResponseEntity.status(HttpStatus.OK).body(result);
     }
     @DeleteMapping("/schedules/{userId}")
-    public  ResponseEntity<Void> delete(@PathVariable Long userId, @RequestParam Long password) {
+    public ResponseEntity<Void> delete(@PathVariable Long userId, @RequestParam Long password) {
         scheduleService.delete(userId,password);
         return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
     }
